@@ -1,0 +1,281 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Design tokens — CamesApps
+   Colors taken from the approved mockup. Never hard-code colors in
+   components; always go through these variables.
+   ------------------------------------------------------------------ */
+
+:root {
+  color-scheme: light;
+
+  /* Base */
+  --background: #ffffff;
+  --foreground: #0a121f;
+  --muted: #5b6478;
+
+  /* Accent (single accent: blue) */
+  --accent: #265ff6;
+  --accent-strong: #1d4fd6;
+  --accent-soft: #5170ff;
+  --accent-contrast: #ffffff;
+
+  /* Hero (blue grid header) */
+  --hero-bg: #265ff6;
+  --hero-grid: rgba(143, 195, 255, 0.85);
+  --hero-grid-size: 24px;
+  --hero-fg: #ffffff;
+
+  /* App card (solid dark per mockup) */
+  --card-bg: #0a121f;
+  --card-fg: #ffffff;
+  --card-muted: rgba(255, 255, 255, 0.82);
+  --card-border: rgba(255, 255, 255, 0.04);
+  --banner-bg: #ffffff;
+  --icon-placeholder: #f86965;
+
+  /* Liquid glass */
+  --glass-bg: rgba(12, 38, 112, 0.68);
+  --glass-bg-neutral: rgba(70, 76, 92, 0.45);
+  --glass-border: rgba(255, 255, 255, 0.22);
+  --glass-highlight: rgba(255, 255, 255, 0.45);
+  --glass-fallback: #103176;
+  --glass-fallback-neutral: #3a4050;
+  --glass-fg: #ffffff;
+  --glass-blur: 24px;
+
+  /* Shape & depth */
+  --radius-sm: 14px;
+  --radius-md: 20px;
+  --radius-lg: 24px;
+  --radius-xl: 28px;
+  --shadow-soft:
+    0 1px 2px rgba(10, 18, 31, 0.08), 0 8px 24px rgba(10, 18, 31, 0.12),
+    0 24px 48px rgba(10, 18, 31, 0.08);
+
+  --focus-ring: #ffd23f;
+}
+
+/* Dark tokens: follow the system unless the user picked light manually… */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --background: #04070d;
+    --foreground: #eef2fb;
+    --muted: #9aa4ba;
+    --hero-bg: #1a47c4;
+    --hero-grid: rgba(143, 195, 255, 0.35);
+    --card-bg: #0e1828;
+    --card-border: rgba(255, 255, 255, 0.08);
+    --banner-bg: #e8edf7;
+    --glass-bg: rgba(6, 20, 66, 0.55);
+    --glass-bg-neutral: rgba(40, 46, 60, 0.55);
+    --glass-border: rgba(255, 255, 255, 0.14);
+    --glass-highlight: rgba(255, 255, 255, 0.3);
+    --glass-fallback: #0b2359;
+    --glass-fallback-neutral: #262b38;
+    --shadow-soft:
+      0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.35),
+      0 24px 48px rgba(0, 0, 0, 0.25);
+  }
+}
+
+/* …or when they picked dark manually. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #04070d;
+  --foreground: #eef2fb;
+  --muted: #9aa4ba;
+  --hero-bg: #1a47c4;
+  --hero-grid: rgba(143, 195, 255, 0.35);
+  --card-bg: #0e1828;
+  --card-border: rgba(255, 255, 255, 0.08);
+  --banner-bg: #e8edf7;
+  --glass-bg: rgba(6, 20, 66, 0.55);
+  --glass-bg-neutral: rgba(40, 46, 60, 0.55);
+  --glass-border: rgba(255, 255, 255, 0.14);
+  --glass-highlight: rgba(255, 255, 255, 0.3);
+  --glass-fallback: #0b2359;
+  --glass-fallback-neutral: #262b38;
+  --shadow-soft:
+    0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.35),
+    0 24px 48px rgba(0, 0, 0, 0.25);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-soft: var(--accent-soft);
+  --color-card: var(--card-bg);
+  --color-card-fg: var(--card-fg);
+  --color-card-muted: var(--card-muted);
+  --color-banner: var(--banner-bg);
+  --color-hero: var(--hero-bg);
+  --color-icon-placeholder: var(--icon-placeholder);
+  --font-sans: var(--font-anton);
+  --font-display: var(--font-anton);
+}
+
+/* ------------------------------------------------------------------
+   Base
+   ------------------------------------------------------------------ */
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  /* Every piece of text uses Anton. */
+  font-family: var(--font-anton), "Anton", Impact, "Arial Narrow", sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  letter-spacing: 0.01em;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  letter-spacing: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+@layer components {
+/* ------------------------------------------------------------------
+   Hero: blue grid with slowly drifting blurred blobs
+   ------------------------------------------------------------------ */
+
+.hero-grid {
+  background-color: var(--hero-bg);
+  background-image:
+    linear-gradient(var(--hero-grid) 1.5px, transparent 1.5px),
+    linear-gradient(90deg, var(--hero-grid) 1.5px, transparent 1.5px);
+  background-size: var(--hero-grid-size) var(--hero-grid-size);
+  background-position: -1px -1px;
+}
+
+.blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(48px);
+  opacity: 0.5;
+  will-change: transform;
+  pointer-events: none;
+}
+
+.blob-a {
+  background: #7fb0ff;
+  animation: blob-drift-a 26s ease-in-out infinite alternate;
+}
+.blob-b {
+  background: #6a5cff;
+  animation: blob-drift-b 32s ease-in-out infinite alternate;
+}
+.blob-c {
+  background: #3ad1ff;
+  animation: blob-drift-c 38s ease-in-out infinite alternate;
+}
+
+@keyframes blob-drift-a {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(40px, 30px) scale(1.15); }
+}
+@keyframes blob-drift-b {
+  from { transform: translate(0, 0) scale(1.1); }
+  to { transform: translate(-50px, 20px) scale(0.9); }
+}
+@keyframes blob-drift-c {
+  from { transform: translate(0, 0) scale(0.95); }
+  to { transform: translate(30px, -30px) scale(1.1); }
+}
+
+/* ------------------------------------------------------------------
+   Liquid glass — only for header, pills, modal, dropdown, FAB.
+   ------------------------------------------------------------------ */
+
+.glass {
+  position: relative;
+  color: var(--glass-fg);
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(150%);
+  backdrop-filter: blur(var(--glass-blur)) saturate(150%);
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    inset 0 1px 0 0 var(--glass-highlight),
+    inset 0 -1px 0 0 rgba(255, 255, 255, 0.05),
+    0 2px 6px rgba(4, 12, 40, 0.18),
+    0 12px 32px rgba(4, 12, 40, 0.22);
+}
+
+.glass-neutral {
+  background: var(--glass-bg-neutral);
+}
+
+/* Modals hold lots of text: denser glass keeps contrast at WCAG AA. */
+.glass-modal {
+  background: rgba(22, 28, 44, 0.78);
+}
+
+}
+
+@layer components {
+/* Fallback: browsers without backdrop-filter get an opaque surface. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass {
+    background: var(--glass-fallback);
+  }
+  .glass-neutral {
+    background: var(--glass-fallback-neutral);
+  }
+}
+
+/* Fallback: user asked for less transparency. */
+@media (prefers-reduced-transparency: reduce) {
+  .glass {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: var(--glass-fallback);
+  }
+  .glass-neutral {
+    background: var(--glass-fallback-neutral);
+  }
+  .blob {
+    display: none;
+  }
+}
+
+/* Respect reduced motion: stop blobs and CSS transitions. */
+@media (prefers-reduced-motion: reduce) {
+  .blob {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+}
+
+/* Long unbroken strings from developers must not overflow cards. */
+.break-anywhere {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
