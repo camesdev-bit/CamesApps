@@ -52,7 +52,7 @@ export function HomeBrowser({ header, apps, categories }: HomeBrowserProps) {
       <main className="mx-auto w-full max-w-6xl flex-1 px-[9%] pb-32 pt-3 sm:px-8 sm:pt-6">
         <h2 className="sr-only">Daftar aplikasi</h2>
         {apps.length === 0 ? (
-          <div className="glass glass-neutral mx-auto mt-10 max-w-md rounded-[var(--radius-xl)] p-8 text-center">
+          <div className="glass glass-empty mx-auto mt-10 max-w-md rounded-[var(--radius-xl)] p-8 text-center">
             <p className="text-3xl uppercase leading-none">Belum ada</p>
             <p className="mt-3 text-[15px] leading-relaxed text-white/80">{emptyMessage}</p>
           </div>

@@ -5,10 +5,10 @@ import { Glass } from "@/components/ui/Glass";
 /** Liquid-glass header card: logo + welcome text (acts as the navbar). */
 export function HeroCard() {
   return (
-    <Glass as="header" className="flex items-center gap-4 rounded-[var(--radius-md)] p-3 pr-4 sm:gap-6 sm:p-4 sm:pr-6">
-      <BrandLogo className="size-[84px] text-[17px] sm:size-[104px] sm:text-[21px]" />
-      <div className="min-w-0 flex-1 self-start pt-1 sm:pt-2">
-        <h1 className="text-[20px] uppercase leading-[1.08] text-white sm:text-[34px]">
+    <Glass as="header" className="flex flex-wrap items-center gap-3 rounded-[var(--radius-md)] p-3 pr-4 sm:gap-6 sm:p-4 sm:pr-6">
+      <BrandLogo className="size-[72px] sm:size-[104px]" />
+      <div className="min-w-0 flex-1 basis-40 self-start pt-1 sm:pt-2">
+        <h1 className="text-[19px] uppercase leading-[1.08] text-white sm:text-[34px]">
           Selamat Datang
           <br />
           di CamesApps
@@ -17,7 +17,7 @@ export function HeroCard() {
           Unduh aplikasi Android tanpa login.
         </p>
       </div>
-      <ThemeToggle className="self-start" />
+      <ThemeToggle className="ml-auto sm:ml-0" />
     </Glass>
   );
 }

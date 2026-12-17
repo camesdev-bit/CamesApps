@@ -224,6 +224,18 @@ textarea {
   background: var(--glass-bg-neutral);
 }
 
+/* Empty states: dark card so white text keeps contrast on light backgrounds. */
+.glass-empty {
+  background: rgba(10, 34, 105, 0.92);
+}
+
+/* Fallback: browsers without backdrop-filter get an opaque dark surface. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass-empty {
+    background: var(--glass-fallback);
+  }
+}
+
 /* Modals hold lots of text: denser glass keeps contrast at WCAG AA. */
 .glass-modal {
   background: rgba(22, 28, 44, 0.78);
