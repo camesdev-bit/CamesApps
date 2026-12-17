@@ -22,3 +22,9 @@ npm run typecheck
 - Mode terang/gelap ikut sistem + toggle manual (tanpa flash)
 - Framer Motion (spring) + hormati `prefers-reduced-motion`
 - Beranda sesuai mockup dengan data dummy (`src/lib/mock-apps.ts`)
+
+## Perubahan akhir
+
+- Logo situs memakai logo milik pemilik (`public/logo.webp`) di bagian atas.
+- Data contoh aplikasi dihapus dari beranda (halaman menampilkan "Belum ada").
+  File `src/lib/mock-apps.ts` tetap ada sebagai sumber data untuk Tahap 3.

@@ -22,6 +22,11 @@ export function HomeBrowser({ header, apps, categories }: HomeBrowserProps) {
     [apps, category],
   );
 
+  const emptyMessage =
+    apps.length === 0
+      ? "Marketplace belum punya aplikasi. Data asli akan muncul dari repo `cames-data` begitu tersedia."
+      : "Belum ada aplikasi di kategori ini.";
+
   return (
     <>
       {/* Hero */}
@@ -35,33 +40,44 @@ export function HomeBrowser({ header, apps, categories }: HomeBrowserProps) {
 
         <div className="mx-auto w-full max-w-6xl px-[9%] sm:px-8">
           <div className="max-w-xl">{header}</div>
-          <div className="mt-3 sm:mt-4">
-            <CategoryPill categories={categories} value={category} onChange={setCategory} />
-          </div>
+          {apps.length > 0 && (
+            <div className="mt-3 sm:mt-4">
+              <CategoryPill categories={categories} value={category} onChange={setCategory} />
+            </div>
+          )}
         </div>
       </section>
 
       {/* App list */}
       <main className="mx-auto w-full max-w-6xl flex-1 px-[9%] pb-32 pt-3 sm:px-8 sm:pt-6">
         <h2 className="sr-only">Daftar aplikasi</h2>
-        <motion.ul layout className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-5 xl:grid-cols-3">
-          <AnimatePresence mode="popLayout" initial={false}>
-            {visible.map((app, i) => (
-              <motion.li
-                key={app.slug}
-                layout
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.96 }}
-              >
-                <AppCard app={app} priority={i < 2} />
-              </motion.li>
-            ))}
-          </AnimatePresence>
-        </motion.ul>
+        {apps.length === 0 ? (
+          <div className="glass glass-neutral mx-auto mt-10 max-w-md rounded-[var(--radius-xl)] p-8 text-center">
+            <p className="text-3xl uppercase leading-none">Belum ada</p>
+            <p className="mt-3 text-[15px] leading-relaxed text-white/80">{emptyMessage}</p>
+          </div>
+        ) : (
+          <>
+            <motion.ul layout className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-5 xl:grid-cols-3">
+              <AnimatePresence mode="popLayout" initial={false}>
+                {visible.map((app, i) => (
+                  <motion.li
+                    key={app.slug}
+                    layout
+                    initial={{ opacity: 0, y: 12 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, scale: 0.96 }}
+                  >
+                    <AppCard app={app} priority={i < 2} />
+                  </motion.li>
+                ))}
+              </AnimatePresence>
+            </motion.ul>
 
-        {visible.length === 0 && (
-          <p className="py-16 text-center text-lg text-muted">Belum ada aplikasi di kategori ini.</p>
+            {visible.length === 0 && (
+              <p className="py-16 text-center text-lg text-white/70">{emptyMessage}</p>
+            )}
+          </>
         )}
       </main>
 
